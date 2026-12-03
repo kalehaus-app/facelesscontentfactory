@@ -5,7 +5,11 @@ Claude is creative director, technical director, producer and workflow engineer.
 
 ## Current status (update every session)
 - 2026-12-03: Project scaffolded. Higgsfield verified; Comfy Cloud not connected. **No generations yet, 0 credits spent.**
-- Next: get the user's approval and a driving clip for Production 001 (Office Soccer) → run the A vs B test. See `productions/001-office-soccer/PLAN.md`.
+- 2026-12-03: Objective clarified: reverse-engineer the *format* of the reference account at scale, not one video. Analysed 3 reference reels
+  (`references/inspiration/ANALYSIS.md`). Researched restrictions (`workflows/RESTRICTIONS.md`) and motion sources (`workflows/MOTION_SOURCES.md`).
+  Five concepts in `concepts/FORMAT_AND_FIRST_FIVE.md`. **Comfy Cloud purchase on hold (user decision).**
+- Next: Production 002 four-arm test (Isekai free gen / Kling MC / Genjutsu / Kling 4.0 video-edit) once the user supplies a driver and approves the budget.
+  Production 001 (Office Soccer) is parked until we know how props behave.
 
 ## Hard rules
 - **Never spend credits, buy subscriptions or rent GPUs without explicit approval in chat.** Always quote first (`estimate_*_cost`).
@@ -15,6 +19,9 @@ Claude is creative director, technical director, producer and workflow engineer.
 - Driving and performance footage must be shot by us or licensed (e.g., Pexels/Pixabay licence). Note the source in the production folder.
 - Never publish automatically. Never put secrets in this repo.
 - Do not touch the other project in this repo (THE NOTICE, at repo root).
+- No prompts, references or stills that reproduce a real actor's likeness or an existing show/film's characters, wardrobe or sets. Never
+  attempt to get around a provider's likeness/IP filters. Genre archetypes and our own recurring characters only. No minors as characters.
+- Label posted videos as AI-generated where IG/TikTok require it.
 
 ## Creative direction
 - The joke = serious presentation × absurd situation. Characters act as if it's normal. No mugging.

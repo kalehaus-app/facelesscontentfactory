@@ -53,6 +53,11 @@ the driver itself would have to be in a period-like interior (rare in stock). Th
 replacement mode** (Comfy, on hold) or a T2-style motion transfer fits better. T1 still tells us whether Isekai holds face and costume
 on a full-body dance.
 
+### T4 (added after the reference analysis): whole-scene restyle of the driver
+`kling4_0` mode `video-edit`, 720p: the driver clip + the Lady Agatha still as an image reference + a prompt that restyles the whole scene into the
+candlelit drawing room. It keeps the real motion **and** changes the environment. This is the route most likely behind jake_01's multi-person shots
+(see `references/inspiration/ANALYSIS.md`). Quote: **25 cr for 10 s** (Seedance 2.5 video_edit costs 75 cr, held back).
+
 ## Budget for approval
 | Item | Credits |
 |---|---|
@@ -60,7 +65,8 @@ on a full-body dance.
 | T1 Isekai | 0 (free gen) |
 | T2 Kling MC std | ~14 (re-quoted after upload) |
 | T3 Genjutsu 720p | quoted after upload, expected tens of credits; I'll confirm before running |
-| **Total** | **~20 + Genjutsu quote**; hard cap **60 cr** without a new approval |
+| T4 Kling 4.0 video-edit 720p, 10 s | ~25 |
+| **Total** | **~45 + Genjutsu quote**; hard cap **90 cr** without a new approval |
 
 ## QC (each clip)
 `scripts/qc_frames.sh <clip> logs/qc/<name> 8` → score 0–10 on: photorealism, face consistency, costume consistency (does the gown

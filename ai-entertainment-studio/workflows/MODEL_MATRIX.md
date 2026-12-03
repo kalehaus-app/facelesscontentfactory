@@ -9,9 +9,10 @@ Higgsfield prices are live quotes from `estimate_video_cost` (credits). Nothing 
 |---|---|---|---|---|
 | Image + driving video → motion transfer | `kling3_0_motion_control` | 1 image + 1 video | modes std/pro; `background_source` input_image or input_video. [D] 3–30 s following the video's orientation, 3–10 s following the image's; std 720p, pro 1080p; element binding for the face | std 14 / pro 22 (no media attached, so the length assumed is unknown; re-quote with real media) |
 | Same, legacy tool | `motion_control` tool | image_id + motion_video_id | Kling 3.0 MC wrapper; `scene_control` image/video, 720p/1080p | — |
-| Multi-subject motion transfer | `hf_mult_motion_control` (Genjutsu), `_flash` (≤15 s) | 1–49 images + 1 video | Several characters driven by one video; 480/720/1080p | quote needs real media |
+| Multi-subject motion transfer | `hf_mult_motion_control` (Genjutsu, 1–49 images), `_flash` Genjutsu Lite (1–10 images, output ≤15 s) | images + 1 video | Several characters driven by one video; 480/720/1080p | quote needs real media |
 | Replace people in a video (Workflow B) | `cameo` (Higgsfield Isekai) | own 4–30 s video + 1–10 photos | Keeps the source motion, framing **and sound**. Consent needed for every face. **2 free gens on the account** | 20 |
 | Replace an object/garment/person | `hf_mult_replace_object` (+`_flash`) | images + 1 video | e.g. swap the ball, swap the outfit | quote with media |
+| **Whole-scene restyle of a real performance (B2)** | `kling4_0` video-edit (720p 10 s: **25**), `seedance_2_5` video_edit (720p 10 s: **75**) | video + image refs | keeps the real motion and props, changes the people and world; likely route for multi-person scenes | 25–75 |
 | Edit a video from a prompt | `kling4_0` mode `video-edit`, `kling_video_edit`, `flux_3_video_edit`, `seedance_2_5` mode `video_edit` | video (+refs) | background or wardrobe changes on an existing shot | Kling 4.0 1080p 8 s: 30 |
 | Cinematic scene (Workflow C) | `cinematic_studio_video_4_0` (camera/era/genre/color controls), `seedance_2_5` (default, multi-shot, ≤30 s, 4k), `kling4_0` (≤30 s), `kling3_0` | text, start/end frames, refs | Seedance/Cinematic 4.0 1080p 8 s cost 128; Kling 4.0 costs 30 | 30–128 |
 | Two characters talking | `intone` | character images + location + audio | dialogue scenes; `sync_so` for lip sync | — |
