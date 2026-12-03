@@ -2,6 +2,12 @@
 
 Status: **prepared, not run. 0 credits spent.** Waiting on (1) a driver clip and (2) your approval of the budget below.
 
+> **Update 2026-12-03 (ComfyUI-first): superseded.** The four Higgsfield arms (Isekai, Kling MC, Genjutsu, Kling 4.0 video-edit) are not run, since
+> Higgsfield is off for this project's generations unless the user asks. Comfy equivalents: T2/T3 → **WF02** Wan Animate 2; T1 → **WF03** Wan 2.2 Animate replace;
+> T4 → **WF04** VACE restyle; phase 2 (the staff join in) → **WF05** SCAIL-2. The driver comes from **WF06** (generated), so the stock-clip step goes away.
+> The first ComfyUI proof of concept is **Production 003**. Lady Agatha (an original character) stays in the backlog; 003 swaps in a public-domain
+> character to keep recognition central (see its plan for the comparison).
+
 ## Goal
 Run **identical inputs** through Higgsfield Isekai, Kling 3.0 Motion Control and Genjutsu, then score them on the CLAUDE.md
 rubric to decide our default single-character pipeline.

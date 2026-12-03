@@ -1,45 +1,43 @@
 # Model matrix: which model for which job
 
-Last checked: 2026-12-03. Labels: **[V]** verified in our own tool calls · **[D]** from vendor docs/search, not yet tested by us · **[H]** hypothesis.
-Higgsfield prices are live quotes from `estimate_video_cost` (credits). Nothing below has been generated or tested yet. Update after each test.
+Last checked: 2026-12-03. Labels: **[V]** verified in our own tool calls · **[T]** read from an official template · **[D]** vendor docs/search,
+not tested by us · **[H]** hypothesis. **Nothing below has been generated yet.** Update after each test.
+File names and templates: `comfyui/MODEL_INVENTORY.md`. Workflow numbers: `WORKFLOWS.md`.
 
-## Higgsfield (connected, Ultra plan, 4,628 cr on 2026-12-03) [V]
+## Primary: Comfy Cloud (MCP connected and authenticated [V]; running jobs needs a paid plan)
 
-| Job | Model id | Inputs | Notes | Quote |
+| Job | Model (on Cloud [V]) | Template | Workflow | Notes |
 |---|---|---|---|---|
-| Image + driving video → motion transfer | `kling3_0_motion_control` | 1 image + 1 video | modes std/pro; `background_source` input_image or input_video. [D] 3–30 s following the video's orientation, 3–10 s following the image's; std 720p, pro 1080p; element binding for the face | std 14 / pro 22 (no media attached, so the length assumed is unknown; re-quote with real media) |
-| Same, legacy tool | `motion_control` tool | image_id + motion_video_id | Kling 3.0 MC wrapper; `scene_control` image/video, 720p/1080p | — |
-| Multi-subject motion transfer | `hf_mult_motion_control` (Genjutsu, 1–49 images), `_flash` Genjutsu Lite (1–10 images, output ≤15 s) | images + 1 video | Several characters driven by one video; 480/720/1080p | quote needs real media |
-| Replace people in a video (Workflow B) | `cameo` (Higgsfield Isekai) | own 4–30 s video + 1–10 photos | Keeps the source motion, framing **and sound**. Consent needed for every face. **2 free gens on the account** | 20 |
-| Replace an object/garment/person | `hf_mult_replace_object` (+`_flash`) | images + 1 video | e.g. swap the ball, swap the outfit | quote with media |
-| **Whole-scene restyle of a real performance (B2)** | `kling4_0` video-edit (720p 10 s: **25**), `seedance_2_5` video_edit (720p 10 s: **75**) | video + image refs | keeps the real motion and props, changes the people and world; likely route for multi-person scenes | 25–75 |
-| Edit a video from a prompt | `kling4_0` mode `video-edit`, `kling_video_edit`, `flux_3_video_edit`, `seedance_2_5` mode `video_edit` | video (+refs) | background or wardrobe changes on an existing shot | Kling 4.0 1080p 8 s: 30 |
-| Cinematic scene (Workflow C) | `cinematic_studio_video_4_0` (camera/era/genre/color controls), `seedance_2_5` (default, multi-shot, ≤30 s, 4k), `kling4_0` (≤30 s), `kling3_0` | text, start/end frames, refs | Seedance/Cinematic 4.0 1080p 8 s cost 128; Kling 4.0 costs 30 | 30–128 |
-| Two characters talking | `intone` | character images + location + audio | dialogue scenes; `sync_so` for lip sync | — |
-| Character stills | `gpt_image_2_6` (photo default), `soul_cinematic`, `soul_2`, `nano_banana_2_1` | text + refs | ~0.1–2 cr each | 0.12–2 |
-| Post | `video_deflicker`, `topaz_video`, `video_upscale`, `reframe` | video | only on a clip we keep | — |
-| Rented GPU | `gpu_*` tools: Wan 2.2 T2V, Wan 2.1 I2V, LTX, MiniMax H3 | — | **No Wan Animate in the GPU catalog** [V]. Billed hourly, so it needs approval | — |
+| Character stills | **FLUX.2 Dev**, **Qwen Image 2.1** | `image_flux2`, `image_qwen_image_2_1_t2i` | 01 | Photo-caption prompts; fixed seed per character |
+| Turnaround views / still edits | **Qwen Image Edit 2511** (int8) | `image_qwen_image_edit_2511_int8` | 01, 04 | Same person, new angle; restyles frame 1 for VACE |
+| Still + driver → performance | **Wan Animate 2** (int8/bf16, distilled) | `video_wan_animate2`(`_distilled`) | 02 | Animation only, no replacement inputs [V]; no pose preprocessing needed [V] |
+| Replace one performer, keep the plate | **Wan 2.2 Animate 14B** + relight LoRA | `template_purz_wan22_animate_auto_character_replace`, `video_wan2_2_14B_animate` | 03 | `background_video` + `character_mask` inputs [V] |
+| Replace 2–3 performers / extra views | **SCAIL-2** (int8 + DPO LoRA) | `video_wan21_scail2_character_replacement_int8` | 03, 05 | `replacement_mode`, per-identity SAM3 masks [V] |
+| Whole-scene restyle | **Wan 2.1 VACE 14B**, Wan 2.2 Fun VACE A14B | `video_wan_vace_14B_v2v`, `templates_shane_video_restyle` | 04 | Depth/pose control video + reference frame |
+| CG/mannequin → photoreal | VACE + `ditto_sim2real` LoRA | (VACE template + LoRA) | 04, 06 | [H] untested |
+| Driver generation | **Wan 2.2 14B T2V** (lightx2v 4-step), **Wan Dancer**, **MiniMax H3** | `video_wan2_2_14B_t2v`, `video_wan_dancer` | 06 | No real person in the driver |
+| Image → video shots (establishing, reactions) | Wan 2.2 I2V, MiniMax H3 | Wan 2.2 I2V templates | 01→07 | Partner fallbacks below |
+| Masks / tracking | SAM2, **SAM3** (text-prompted) | `utility_video_segment_sam3` | 03, 04, 05 | |
+| Pose / face | ViTPose, DWPose, face detection | in the Wan 2.2 Animate templates | 03 | |
+| Upscale / restore | **SeedVR2 3B int8**, RelayVSR | `utility_seedvr2_3b_int8_upscale_video` | 07 | Only on clips we keep |
+| Partner APIs (same credits) | Kling 4.0 / O1, Veo, Seedance 2.0, Nano Banana, GPT Image… | `api_*` templates | fallback | Priced exactly by `estimate_credits`, e.g. Kling 4.0 T2V 10 s = **474 credits** [V] |
 
-## Comfy Cloud (not connected to this session) [D]
-
-- Hosted MCP at `https://cloud.comfy.org/mcp`, public beta. The old GitHub repo is archived; slash commands live in `Comfy-Org/comfy-skills` (`comfy-cloud` plugin).
-- Tools (the docs don't fully agree): `search_templates`, `search_models`, `search_nodes`, `upload_file`, `submit_workflow`, `get_job_status`, `get_output` (a short-lived signed URL; our agent downloads the file), `list_saved_workflows`.
-- Auth: browser OAuth in Claude Code, or an `X-API-Key` (`comfyui-…`) from platform.comfy.org for headless clients.
-- **Running workflows needs a paid Comfy Cloud subscription** (from $20/mo, 4,200 credits). GPU time is about 0.266 credits/s. Each run is capped at 30 min on Standard and 1 h on Pro.
-- Relevant templates:
-  - **Wan 2.2 Animate**: Character Animation **and Replacement** (official; replacement mode keeps the original scene and camera and relights the character).
-  - **Wan Animate 2** (open release 2026-08-07, native ComfyUI support; whether it is live on Cloud is **unverified**).
-  - **SCAIL-2** (animation + replacement with SAM3 tracking; Cloud status unverified).
-  - **Kling 2.6 / 3.0 Motion Control** as partner API nodes. These are the same family we already have on Higgsfield, so there's no reason to pay twice.
-- **Why it matters for us:** Wan Animate **replacement mode** is the one capability Higgsfield lacks. It keeps the original footage's environment and camera and swaps only the performer, relit to match. That is Workflow B at a lower level than Isekai, with masks under our control. **[H]** It is worth a subscription only if Isekai fails our Workflow B tests.
+Cost basis: GPU time **0.266 credits/s**, about 211 credits = $1 [D/3P]. `estimate_credits` prices only partner nodes [V], so open-model runs
+are estimated from GPU time and corrected from `get_billing_activity` after each run (INFRASTRUCTURE.md §4).
 
 ## Default picks (until tests say otherwise)
 
 | Video type | First choice | Fallback |
 |---|---|---|
-| Unexpected talent: dance, sport, skate (one character) | Kling 3.0 MC (A) **vs** Isekai on an authorised performance (B): test both | Genjutsu; Wan 2.2 Animate on Comfy Cloud |
-| Ball/prop-heavy moves | Isekai on a real performance (the prop is real pixels) **[H]** | Wan Animate replace mode **[H]** |
-| Several characters doing the same choreography | Genjutsu `hf_mult_motion_control` | shot-by-shot + composite |
-| Cinematic establishing / reaction shots | `cinematic_studio_video_4_0` or `kling4_0` i2v from a still | `seedance_2_5` |
-| Dialogue between characters | `intone` + `sync_so` | shot/reverse-shot from stills |
-| Unexpected visitor (night, suburban) | Cinematic 4.0 from a designed start frame | Seedance 2.5 multi-shot |
+| Unexpected talent, one character (dance, gesture) | WF02 Wan Animate 2 + WF06 generated driver | WF03 Wan 2.2 Animate replace on a licensed performance |
+| Ball/prop-heavy action | WF03/WF04 on real or licensed footage (the prop is real pixels) [H] | Partner Kling O1 video edit |
+| Several characters, same choreography | WF05 SCAIL-2 | One pass per character + composite (locked camera) |
+| Cinematic establishing / reaction shots | WF01 still → Wan 2.2 I2V | MiniMax H3; partner Veo/Kling |
+| Dialogue / lip sync | MiniMax H3 r2v with audio reference [D] | Shot/reverse-shot, minimal mouth movement |
+| Full-scene parody of a real-footage shot | WF04 VACE restyle | WF03 SCAIL-2 replace |
+
+## Not for this project's generations: Higgsfield (kept connected for other projects)
+Per the user (2026-12-03), Higgsfield is **not used for this project's generations unless they ask**. The connection is not removed.
+For the record, as checked 2026-12-03: Ultra plan, 4,628 credits; motion transfer `kling3_0_motion_control` (std 14 / pro 22 credits, quoted without media),
+Genjutsu `hf_mult_motion_control`, Isekai `cameo` (20 credits, 2 free gens), `kling4_0` video-edit (25 for 720p 10 s), `seedance_2_5` video_edit (75),
+`cinematic_studio_video_4_0` (128 for 8 s 1080p), `intone` + `sync_so` for dialogue. Its GPU catalog has no Wan Animate.

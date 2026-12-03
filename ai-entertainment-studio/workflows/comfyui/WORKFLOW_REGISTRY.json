@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "updated": "2026-12-03",
+  "platform": "Comfy Cloud (https://cloud.comfy.org), driven via the hosted MCP",
+  "status_legend": {
+    "designed": "baseline graph and settings chosen, never run",
+    "tested": "ran at least once, QC recorded, not yet passing",
+    "validated": "passed QC in a production; settings below are proven",
+    "deprecated": "superseded"
+  },
+  "rules": [
+    "A workflow becomes 'validated' only with a production link, the exact saved graph JSON, model versions, parameters, seed, cost and QC score.",
+    "Save validated graphs under workflows/comfyui/saved/<id>_v<N>.json (API format) and, if useful, to Comfy Cloud with save_workflow.",
+    "Template files in workflows/comfyui/templates/ are unmodified official baselines downloaded 2026-12-03; never edit them in place."
+  ],
+  "workflows": [
+    {
+      "id": "WF01_character_reference",
+      "title": "Character reference set (front, 3/4, profile, full body)",
+      "status": "designed",
+      "doc": "../WORKFLOWS.md#workflow-01",
+      "baseline_templates": ["templates/image_flux2.json", "templates/image_qwen_image_edit_2511_int8.json", "templates/image_qwen_image_2_1_t2i.json"],
+      "models": ["flux2-dev.safetensors", "qwen_image_edit_2511_int8_convrot.safetensors", "qwen_image_2.1_int8_convrot.safetensors"],
+      "node_packs": ["core"],
+      "params": {"aspect": "9:16 for the hero still; 1:1 or 3:4 for turnaround views", "seed_policy": "fixed per character, logged"},
+      "validated_runs": []
+    },
+    {
+      "id": "WF02_motion_transfer",
+      "title": "Motion transfer: still + driver -> performance (Wan Animate 2)",
+      "status": "designed",
+      "doc": "MOTION_TRANSFER.md",
+      "baseline_templates": ["templates/video_wan_animate2.json", "templates/video_wan_animate2_distilled.json"],
+      "models": ["wan_animate_2_int8_convrot.safetensors", "lightx2v_I2V_14B_480p_cfg_step_distill_rank64_bf16.safetensors", "umt5_xxl_fp8_e4m3fn_scaled.safetensors", "clip_vision_h.safetensors", "Wan2_1_VAE_bf16.safetensors"],
+      "node_packs": ["core (WanAnimate2ToVideo, WanAnimate2Cache, ContextWindowsManual)"],
+      "inputs": {"image_node": "189.image", "video_node": "240.file"},
+      "params": {"672.resize_type.width": 482, "672.resize_type.height": 854, "672.value": 81, "672.pose_strength": 1.0, "672.reference_image_strength": 1.0, "fps": 30},
+      "validated_runs": []
+    },
+    {
+      "id": "WF03_character_replacement",
+      "title": "Replace a performer in a real/licensed video (Wan 2.2 Animate replace, SCAIL-2 replace)",
+      "status": "designed",
+      "doc": "CHARACTER_REPLACEMENT.md",
+      "baseline_templates": ["templates/template_purz_wan22_animate_auto_character_replace.json", "templates/video_wan2_2_14B_animate.json", "templates/video_wan21_scail2_character_replacement_int8.json"],
+      "models": ["Wan2_2-Animate-14B_fp8_e4m3fn_scaled_KJ.safetensors", "WanAnimate_relight_lora_fp16.safetensors", "wan2.1_14B_SCAIL_2_int8_convrot.safetensors", "wan2.1_SCAIL_2_DPO_lora_bf16.safetensors"],
+      "node_packs": ["core (WanAnimateToVideo, WanSCAILToVideo)", "ComfyUI-WanAnimatePreprocess", "SAM2", "SAM3", "KJNodes", "VideoHelperSuite"],
+      "validated_runs": []
+    },
+    {
+      "id": "WF04_scene_restyle",
+      "title": "Full-scene restyle with VACE control video",
+      "status": "designed",
+      "doc": "SCENE_RESTYLING.md",
+      "baseline_templates": ["templates/video_wan_vace_14B_v2v.json", "templates/templates_shane_video_restyle.json"],
+      "models": ["wan2.1_vace_14B_fp16.safetensors", "wan2.2_fun_vace_high_noise_14B_fp8_scaled.safetensors", "wan2.2_fun_vace_low_noise_14B_fp8_scaled.safetensors"],
+      "node_packs": ["core", "ControlNet Preprocessors (depth, DWPose)", "DepthAnythingV2/V3"],
+      "validated_runs": []
+    },
+    {
+      "id": "WF05_multi_character",
+      "title": "Two or more characters in one shot (SCAIL-2 multi-identity)",
+      "status": "designed",
+      "doc": "CHARACTER_REPLACEMENT.md#option-b-scail-2-replacement-mode-multi-character-extra-views",
+      "baseline_templates": ["templates/video_wan21_scail2_character_replacement_int8.json", "templates/utility_video_segment_sam3.json"],
+      "models": ["wan2.1_14B_SCAIL_2_int8_convrot.safetensors", "sam3"],
+      "node_packs": ["core (WanSCAILToVideo)", "SAM3", "ComfyUI-SCAIL-Pose"],
+      "validated_runs": []
+    },
+    {
+      "id": "WF06_driving_footage",
+      "title": "Generate our own driving clips (Wan 2.2 T2V / MiniMax H3 / Wan Dancer; Blender+sim2real later)",
+      "status": "designed",
+      "doc": "../MOTION_SOURCES.md",
+      "baseline_templates": ["templates/video_wan2_2_14B_t2v.json"],
+      "models": ["Wan2_2-T2V-A14B-HIGH_4_steps-250928-dyno-lightx2v_fp8_e4m3fn_scaled_KJ.safetensors", "Wan2_2-T2V-A14B-LOW_fp8_e4m3fn_scaled_KJ.safetensors"],
+      "partner_fallback": {"template": "api_kling4_t2v", "quote_credits": 474, "quoted": "2026-12-03"},
+      "validated_runs": []
+    },
+    {
+      "id": "WF07_finishing",
+      "title": "Upscale to 1080x1920, temporal clean-up, grade, grain",
+      "status": "designed",
+      "doc": "../WORKFLOWS.md#workflow-07",
+      "baseline_templates": ["templates/utility_seedvr2_3b_int8_upscale_video.json"],
+      "models": ["SeedVR2 3B int8", "RelayVSR (alt)"],
+      "local_tools": ["scripts/export_reel.sh (grain, crop, encode)"],
+      "validated_runs": []
+    },
+    {
+      "id": "WF08_auto_edit",
+      "title": "FFmpeg assembly and export",
+      "status": "tested",
+      "doc": "../WORKFLOWS.md#workflow-08",
+      "local_tools": ["scripts/export_reel.sh", "scripts/prep_driving_clip.sh", "scripts/qc_frames.sh", "scripts/analyze_reference.sh"],
+      "notes": "Scripts tested on synthetic clips 2026-12-03; no real production yet.",
+      "validated_runs": []
+    }
+  ]
+}

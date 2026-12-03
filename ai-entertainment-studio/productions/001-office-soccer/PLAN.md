@@ -2,6 +2,11 @@
 
 Status: **pre-production, nothing generated, no credits spent.**
 
+> **Update 2026-12-03 (ComfyUI-first):** the Higgsfield options below are superseded for this project. The Comfy equivalents:
+> A → **WF02** Wan Animate 2; B → **WF03** Wan 2.2 Animate replace / SCAIL-2 on footage we own or license; C → **WF01** still → Wan 2.2 I2V.
+> The multi-person ball action points to **WF04** VACE restyle of real football footage (see `references/inspiration/ANALYSIS.md`, Phase 4 update).
+> Still parked: it needs licensed multi-person footage, and Production 003 tests the core engine first.
+
 ## Concept
 
 A serious middle-aged regional manager in a dark suit walks out of his glass-walled office holding a quarterly report, drops it,

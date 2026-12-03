@@ -58,3 +58,20 @@ Video files are local and gitignored (`jake_01..03.mp4`); frames are in `logs/an
 - Add **Workflow B2: whole-scene restyle of a licensed real performance** (Higgsfield: `kling4_0` video-edit, `seedance_2_5` video_edit /
   omni_reference with `video_references`, `kling_video_edit`; Comfy fallback: Wan VACE / Wan Animate replace). This is the most likely route to jake_01-style multi-person action with real ball physics.
 - The 002 three-tool test stays (it answers the single-character question cheaply). Add a fourth arm: **Seedance 2.5 / Kling 4.0 video-edit restyle of the same driver**.
+
+---
+
+## Phase 4 update (2026-12-03): how each reel maps onto a ComfyUI workflow
+The analysis above is unchanged. These are **our hypotheses** about the closest open-model route on Comfy Cloud. **We do not know which tools
+the creator actually used** and nothing here claims to. Point 1 of the patterns section is now superseded by the recognition policy in
+`workflows/RESTRICTIONS.md`: public-domain, licensed or consented characters keep recognition central without copying protected IP or real actors.
+Workflow numbers refer to `workflows/WORKFLOWS.md`.
+
+| Reel | Hypothesis about the original | Our ComfyUI route | What would most likely fail first |
+|---|---|---|---|
+| jake_01 office football | Whole-scene V2V of real multi-person football footage | **WF04 VACE restyle** (depth+pose control, restyled frame 1) of footage we own or license; **WF03 SCAIL-2 replace** if we keep the real plate and swap 2–3 people | Identity drift on the fast-moving faces; the ball is safe only because it stays real pixels |
+| jake_02 pub rap/dance | A to-camera performance driver + lip sync, the crowd generated with the scene | **WF02 Wan Animate 2** for the lead (the still holds the pub and crowd) → **MiniMax H3 r2v with an audio reference** for lip-synced takes [D, untested]; or a separate lip-sync pass | Lip sync quality; the crowd stays frozen or loops; 16:9 → 9:16 reframing |
+| jake_03 boat, 2 shots | Establishing wide from a designed still + a tighter motion-driven shot | **WF01 still → Wan 2.2 I2V** for the wide; **WF02** for the close shot; cut in **WF08**. Adult characters only | Many small rowers' faces in the wide; keep them distant and soft |
+
+The format we will build first: **one character, one motion, one locked shot (WF02)**. It's the simplest reel type to get excellent, and it tests the core
+engine before the multi-person routes (WF03/04/05).
